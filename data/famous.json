@@ -1,0 +1,65 @@
+{
+  "about": "Famous public wallets scored on the home page. Refreshed daily by scripts/refresh-famous.mjs; 'input' is what the button pastes into the check.",
+  "wallets": [
+    {
+      "id": "satoshi",
+      "name": "Satoshi’s first wallet",
+      "net": "Bitcoin",
+      "input": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+      "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+      "now": "B",
+      "q": "F",
+      "score": 64,
+      "best": 100,
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "vitalik",
+      "name": "vitalik.eth",
+      "net": "Ethereum",
+      "input": "vitalik.eth",
+      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "now": "A",
+      "q": "D",
+      "score": 80,
+      "best": 100,
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "binance",
+      "name": "Binance cold wallet",
+      "net": "Bitcoin",
+      "input": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+      "address": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+      "now": "C",
+      "q": "F",
+      "score": 48,
+      "best": 100,
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "dogewhale",
+      "name": "Dogecoin whale",
+      "net": "Dogecoin",
+      "input": "DEgDVFa2DoW1533dxeDVdTxQFhMzs1pMke",
+      "address": "DEgDVFa2DoW1533dxeDVdTxQFhMzs1pMke",
+      "now": "B",
+      "q": "F",
+      "score": 64,
+      "best": 100,
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "solwhale",
+      "name": "Solana whale",
+      "net": "Solana",
+      "input": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+      "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+      "now": "A",
+      "q": "D",
+      "score": 80,
+      "best": 80,
+      "checked": "2026-12-07"
+    }
+  ]
+}

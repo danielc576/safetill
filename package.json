@@ -1,0 +1,11 @@
+{
+  "name": "safetill",
+  "private": true,
+  "type": "module",
+  "description": "SafeTill: free read-only crypto wallet safety score, quantum-safe-until year and coin quantum-readiness ratings. Static site.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs 8080",
+    "test": "node scripts/test-address.mjs"
+  }
+}

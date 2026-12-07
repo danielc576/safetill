@@ -1,0 +1,360 @@
+{
+  "verified": "2026-12-07",
+  "changes": [
+    { "date": "2026-12-07", "text": "Fairness audit. Ethereum: upgrade path lowered from key rotation to none, because ordinary Ethereum accounts can’t change their key today (score 42 → 37, still D). TRON: migration plan lowered from official roadmap to formal plan, because the only date is a founder statement and an earlier Q3 2026 mainnet target slipped (48 → 40, C → D). Bitcoin Cash kept its B: Quantumroot vaults have been live on mainnet since May 2026 (opt-in, not independently audited)." },
+    { "date": "2026-12-07", "text": "Signature-scheme consistency check. Bitcoin, Bitcoin Cash, Litecoin and Dogecoin all use ECDSA on secp256k1 with hashed addresses, and all get the same exposure points (12). They differ only on sourced project work. Dogecoin: signatures raised from proposal to prototype after an experimental post-quantum proof transaction on mainnet in April 2026 (24 → 30, F → D, the same grade as Bitcoin). Litecoin stays at F: no post-quantum work or plan has been published, only interview remarks." }
+  ],
+  "crossCheck": { "title": "CertiK — Post-Quantum migration tracker", "url": "https://www.certik.com/post-quantum" },
+  "coins": [
+    {
+      "id": "bitcoin", "name": "Bitcoin", "symbol": "BTC", "color": "#f7931a", "scanner": "btc",
+      "signature": "ECDSA and Schnorr on secp256k1",
+      "levels": { "sigs": "proposal", "plan": "formal", "upgrade": "none", "exposure": "hashed" },
+      "summary": "Bitcoin has no quantum-safe signatures yet. BIP-360, a first step that adds an output type without Taproot's exposed key, was merged as a draft in February 2026. On December 3, 2026, nine developers including Pieter Wuille and Matt Corallo called post-quantum signatures their top priority and plan to draft a scheme by the end of January 2027. There is no activation date.",
+      "exposure": "Most address types hide the public key behind a hash until coins are spent from them. Taproot (bc1p) addresses and early pay-to-public-key outputs show the key right away, and any reused address shows it after its first spend. Published estimates of BTC sitting on exposed keys range from about 6 to 7 million coins.",
+      "todo": [
+        "Receive to a fresh address every time and don't send new coins to an address you've already spent from.",
+        "For long-term cold storage, a never-spent bc1q (SegWit) address keeps the key hidden; bc1p (Taproot) shows it.",
+        "Check your addresses with the scanner: coins on an exposed key can be moved to a new, unused address for one transaction fee."
+      ],
+      "timeline": [
+        { "date": "2026-02-11", "text": "BIP-360 (Pay-to-Merkle-Root) merged into the BIPs repository as a draft.", "src": 0 },
+        { "date": "2026-12-03", "text": "Nine Bitcoin developers call post-quantum signatures their top priority; scheme draft planned for January 2027.", "src": 1 }
+      ],
+      "sources": [
+        { "title": "TechFlow — Bitcoin's post-quantum progress: proposals in place, consensus pending", "url": "https://www.techflowpost.com/en-US/article/35841/bitcoin-post-quantum-progress-proposals-consensus" },
+        { "title": "KuCoin News — Bitcoin quantum resistance progress", "url": "https://www.kucoin.com/news/flash/bitcoin-quantum-resistance-progress-proposals-in-place-consensus-still-pending" },
+        { "title": "Nacionale — What BIP-360 would change", "url": "https://www.nacionale.com/en/articles/is-bitcoin-quantum-proof-bip-360-bip-361-anthropic-lattice-ml-dsa-exposed-coins" }
+      ]
+    },
+    {
+      "id": "ethereum", "name": "Ethereum", "symbol": "ETH", "color": "#8a92ff", "scanner": "eth",
+      "signature": "ECDSA on secp256k1 (accounts), BLS (validators)",
+      "levels": { "sigs": "prototype", "plan": "committed", "upgrade": "none", "exposure": "afterSend" },
+      "summary": "Ethereum isn't quantum-safe yet, but it has one of the most detailed plans. The Ethereum Foundation aims for post-quantum security before the end of 2027. Accounts would switch to post-quantum signatures through account abstraction, and validators would replace BLS with hash-based signatures.",
+      "exposure": "Any account that has sent a transaction has its public key on-chain for good. Ethereum accounts are reused by design, so almost every active wallet is exposed. An account that has only ever received funds is still hidden behind its address hash.",
+      "todo": [
+        "Nothing is at risk today: no quantum computer can break these keys yet.",
+        "Long-term holdings are safest on an address that has never sent a transaction.",
+        "Move to a post-quantum account type once your wallet supports it."
+      ],
+      "timeline": [
+        { "date": "2026-11-27", "text": "Ethereum researchers detail the shift to hash-based signatures for post-quantum security.", "src": 2 },
+        { "date": "2026-12-02", "text": "Ethereum Foundation targets post-quantum security before the end of 2027.", "src": 0 }
+      ],
+      "sources": [
+        { "title": "pq.ethereum.org — Post-Quantum Ethereum", "url": "https://pq.ethereum.org/" },
+        { "title": "ethereum.org — Quantum resistance roadmap", "url": "https://ethereum.org/roadmap/security/quantum-resistance/" },
+        { "title": "The Quantum Insider — Ethereum plans shift to hash-based signatures", "url": "https://thequantuminsider.com/2026/11/27/ethereum-shift-hash-based-signatures-post-quantum-security/" }
+      ]
+    },
+    {
+      "id": "xrp", "name": "XRP Ledger", "symbol": "XRP", "color": "#9fb4c8",
+      "signature": "ECDSA on secp256k1 or Ed25519",
+      "levels": { "sigs": "prototype", "plan": "committed", "upgrade": "rotate", "exposure": "afterSend" },
+      "summary": "Ripple published a four-phase plan on April 20, 2026 to make the XRP Ledger quantum-ready by 2028, including a contingency path for Q-Day. ML-DSA signatures run on a test network (AlphaNet); mainnet accounts are still classical.",
+      "exposure": "An account's public key becomes public with its first transaction. The XRP Ledger already lets an account swap its signing key without changing its address, which should make a future migration easier.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Watch for the post-quantum signature amendment, then rotate your key to the new type."
+      ],
+      "timeline": [
+        { "date": "2026-04-20", "text": "Ripple outlines a four-phase plan to a quantum-ready XRP Ledger by 2028.", "src": 0 }
+      ],
+      "sources": [
+        { "title": "Ripple — Post-Quantum Readiness on the XRP Ledger", "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/" },
+        { "title": "The Block — Ripple races to make XRP Ledger quantum-ready", "url": "https://www.theblock.co/news/business/2026-04-20-ripple-races-to-make-xrp-ledger-quantum-ready-as-computing-threat-turns-credible-398105" }
+      ]
+    },
+    {
+      "id": "bnb", "name": "BNB Chain", "symbol": "BNB", "color": "#f3ba2f",
+      "signature": "ECDSA on secp256k1",
+      "levels": { "sigs": "prototype", "plan": "formal", "upgrade": "none", "exposure": "afterSend" },
+      "summary": "BNB Chain has stress-tested ML-DSA-44 signatures in place of ECDSA and has draft proposals (BEP-713 and BEP-736), with a testnet target around January 2027 for smart-account verification. Nothing is live on mainnet.",
+      "exposure": "Same model as Ethereum: an account's public key is on-chain after its first transaction.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Keep long-term funds on an address that has never sent a transaction."
+      ],
+      "timeline": [
+        { "date": "2026-05", "text": "BNB Chain stress-tests ML-DSA-44 transaction signatures.", "src": 0 }
+      ],
+      "sources": [
+        { "title": "CCN — BNB Chain tried quantum-proofing its network", "url": "https://www.ccn.com/news/crypto/bnb-chain-tried-quantum-proofing-its-network-and-hit-a-massive-problem/" }
+      ]
+    },
+    {
+      "id": "solana", "name": "Solana", "symbol": "SOL", "color": "#14f195",
+      "signature": "Ed25519",
+      "levels": { "sigs": "prototype", "plan": "committed", "upgrade": "none", "exposure": "always" },
+      "summary": "On December 3, 2026, the Solana Foundation set March 31, 2027 as the target for letting holders secure assets with post-quantum cryptography on mainnet, and the end of 2027 for post-quantum consensus. A prototype cluster ran with post-quantum signatures in October 2026.",
+      "exposure": "A Solana address is the public key itself, so every wallet's key is public from day one. That's why Solana's plan relies on a new recovery-key program instead of hiding keys.",
+      "todo": [
+        "The Solana Foundation says holders need to do nothing today.",
+        "When the post-quantum recovery program goes live (target Q1 2027), set it up for wallets that hold real value."
+      ],
+      "timeline": [
+        { "date": "2026-10-11", "text": "Prototype cluster runs with post-quantum signatures at 18,500 transactions per second.", "src": 0 },
+        { "date": "2026-12-03", "text": "Solana Foundation targets mainnet post-quantum asset security by March 31, 2027.", "src": 0 }
+      ],
+      "sources": [
+        { "title": "Solana Foundation — Solana is going post-quantum", "url": "https://solana.com/news/solana-is-going-post-quantum" },
+        { "title": "CoinDesk — Solana's post-quantum push reveals a security vs speed tradeoff", "url": "https://www.coindesk.com/tech/2026/04/04/solana-s-quantum-threat-readiness-reveals-harsh-tradeoff-security-vs-speed" }
+      ]
+    },
+    {
+      "id": "dogecoin", "name": "Dogecoin", "symbol": "DOGE", "color": "#c2a633",
+      "signature": "ECDSA on secp256k1",
+      "levels": { "sigs": "prototype", "plan": "research", "upgrade": "none", "exposure": "hashed" },
+      "summary": "Dogecoin has no quantum-safe signatures for holders and no dated plan. In April 2026 Dogecoin Foundation developers ran an experimental post-quantum (Falcon-512) proof transaction on mainnet, alongside a normal one, with test tools in libdogecoin and a draft proposal. The developers call it early and experimental.",
+      "exposure": "Works like Bitcoin's legacy addresses: the key is hidden until coins are spent, and public on any reused address.",
+      "todo": [
+        "Use a fresh receiving address for each payment.",
+        "Avoid leaving large balances on an address you've already spent from."
+      ],
+      "timeline": [
+        { "date": "2026-04", "text": "Experimental post-quantum proof transaction executed on mainnet; developers call it early-stage.", "src": 1 }
+      ],
+      "sources": [
+        { "title": "Gem Wallet — Post-quantum readiness: network status", "url": "https://github.com/gemwalletcom/wallet/issues/2134" },
+        { "title": "DL News — Dogecoin developers start preparing for the threat of quantum computers", "url": "https://dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat" }
+      ]
+    },
+    {
+      "id": "cardano", "name": "Cardano", "symbol": "ADA", "color": "#2a71d0",
+      "signature": "Ed25519",
+      "levels": { "sigs": "proposal", "plan": "formal", "upgrade": "none", "exposure": "hashed" },
+      "summary": "Cardano's research program is building post-quantum replacements for its signatures and key-evolving signatures, and two proposals (CIP-0197 and CPS-0034) entered community review in August 2026. There is no activation date, and mainnet still uses classical keys.",
+      "exposure": "Cardano addresses contain a hash of the payment key, so the key stays hidden until funds are spent from it. Many wallets reuse addresses, which exposes the key.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Prefer wallets that rotate receiving addresses."
+      ],
+      "timeline": [
+        { "date": "2026-08", "text": "CIP-0197 and CPS-0034 enter formal community review.", "src": 1 }
+      ],
+      "sources": [
+        { "title": "IOG — Cardano Vision 2026: the research program securing Cardano", "url": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano" },
+        { "title": "CoinGape — Cardano opens review on quantum-proof wallet CIP", "url": "https://coingape.com/cardano-opens-review-on-quantum-proof-wallet-cip-as-upgrade-2026-gains-momentum/" }
+      ]
+    },
+    {
+      "id": "tron", "name": "TRON", "symbol": "TRX", "color": "#ff3b3b",
+      "signature": "ECDSA on secp256k1",
+      "levels": { "sigs": "testnet", "plan": "formal", "upgrade": "rotate", "exposure": "afterSend" },
+      "summary": "TRON has run post-quantum FN-DSA-512 (Falcon) signatures on its Nile testnet since July 2026. Its founder now says a complete post-quantum solution is expected in Q1 2027, after an earlier Q3 2026 mainnet target slipped. No official dated roadmap has been published, and mainnet still uses classical keys.",
+      "exposure": "Like Ethereum, an account's public key is public after its first transaction. TRON's permission system lets owners replace keys without changing address.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Update your account permissions to a post-quantum key once mainnet supports it."
+      ],
+      "timeline": [
+        { "date": "2026-07-03", "text": "FN-DSA-512 (Falcon) signatures enabled on the Nile testnet through Committee Proposal 20628.", "src": 1 },
+        { "date": "2026-10", "text": "Post-quantum signatures still testnet-only; the Q3 2026 mainnet target slips.", "src": 0 }
+      ],
+      "sources": [
+        { "title": "crypto.news — Solana and TRON target Q1 2027 for quantum security upgrades", "url": "https://crypto.news/solana-tron-post-quantum-security-upgrade-2027/" },
+        { "title": "Crypto Briefing — TRON Nile testnet releases post-quantum signature upgrade", "url": "https://cryptobriefing.com/tron-post-quantum-signatures-testnet/" }
+      ]
+    },
+    {
+      "id": "toncoin", "name": "Toncoin", "symbol": "TON", "color": "#0098ea",
+      "signature": "Ed25519",
+      "levels": { "sigs": "none", "plan": "research", "upgrade": "none", "exposure": "afterSend" },
+      "summary": "TON hasn't published a post-quantum plan with dates. Trackers list only preliminary preparations.",
+      "exposure": "TON wallets are smart contracts that store the owner's public key in their on-chain state, so the key becomes public once the wallet is deployed, usually with its first outgoing transfer.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Watch for an official post-quantum roadmap."
+      ],
+      "timeline": [],
+      "sources": [
+        { "title": "Gem Wallet — Post-quantum readiness: network status", "url": "https://github.com/gemwalletcom/wallet/issues/2134" }
+      ]
+    },
+    {
+      "id": "avalanche", "name": "Avalanche", "symbol": "AVAX", "color": "#e84142",
+      "signature": "ECDSA on secp256k1",
+      "levels": { "sigs": "proposal", "plan": "research", "upgrade": "none", "exposure": "afterSend" },
+      "summary": "Avalanche has a post-quantum working group, and its co-founder says the work is accelerating, including post-quantum authentication for smart-contract wallets and P-Chain and X-Chain signing. No date has been published.",
+      "exposure": "On the C-Chain an account's public key is public after its first transaction, as on Ethereum.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Keep long-term funds on an address that has never sent a transaction."
+      ],
+      "timeline": [],
+      "sources": [
+        { "title": "crypto.news — Which blockchains are preparing for the post-quantum era?", "url": "https://crypto.news/which-blockchains-are-preparing-for-the-post-quantum-era-circle-polygon-solana-and-more/" }
+      ]
+    },
+    {
+      "id": "polkadot", "name": "Polkadot", "symbol": "DOT", "color": "#e6007a",
+      "signature": "sr25519 (Schnorr on Ristretto), Ed25519, ECDSA",
+      "levels": { "sigs": "proposal", "plan": "formal", "upgrade": "none", "exposure": "always" },
+      "summary": "The Web3 Foundation's plan starts with hash-based signatures and moves to hybrid accounts that pair today's keys with Falcon, so users could upgrade without unlocking staked funds. The proposal (RFC 165) is still a draft with no mainnet date.",
+      "exposure": "Polkadot addresses encode the public key directly, so every account's key is public.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Follow RFC 165 for the hybrid-account design."
+      ],
+      "timeline": [],
+      "sources": [
+        { "title": "Gem Wallet — Post-quantum readiness: network status", "url": "https://github.com/gemwalletcom/wallet/issues/2134" }
+      ]
+    },
+    {
+      "id": "litecoin", "name": "Litecoin", "symbol": "LTC", "color": "#a6a9aa",
+      "signature": "ECDSA on secp256k1",
+      "levels": { "sigs": "none", "plan": "none", "upgrade": "none", "exposure": "hashed" },
+      "summary": "Litecoin hasn't announced a post-quantum plan. It uses the same signature scheme as Bitcoin.",
+      "exposure": "Works like Bitcoin: keys are hidden behind a hash until coins are spent, and public on any reused address.",
+      "todo": [
+        "Use a fresh receiving address for each payment.",
+        "Avoid leaving large balances on an address you've already spent from."
+      ],
+      "timeline": [],
+      "sources": [
+        { "title": "Gem Wallet — Post-quantum readiness: network status", "url": "https://github.com/gemwalletcom/wallet/issues/2134" }
+      ]
+    },
+    {
+      "id": "bitcoin-cash", "name": "Bitcoin Cash", "symbol": "BCH", "color": "#0ac18e",
+      "signature": "ECDSA and Schnorr on secp256k1",
+      "levels": { "sigs": "optin", "plan": "formal", "upgrade": "move", "exposure": "hashed" },
+      "summary": "Bitcoin Cash holders can already lock coins in Quantumroot vaults: community-built contracts that use hash-based signatures and became possible with the May 2026 network upgrade. The vaults are opt-in and have not been independently audited. A separate proposal (CHIP-2026-06) would add native post-quantum signature support in a future upgrade.",
+      "exposure": "Works like Bitcoin: keys are hidden until coins are spent, and public on any reused address. Coins in a Quantumroot vault don't depend on elliptic-curve keys.",
+      "todo": [
+        "For long-term holdings, consider a Quantumroot vault once your wallet supports it.",
+        "Otherwise, use fresh addresses and don't reuse spent ones."
+      ],
+      "timeline": [
+        { "date": "2026-05-26", "text": "Quantumroot vaults go live on mainnet after the CashVM upgrade.", "src": 1 },
+        { "date": "2026-11-05", "text": "Proposal for native post-quantum transaction signatures (CHIP-2026-06).", "src": 2 }
+      ],
+      "sources": [
+        { "title": "Bitcoin Cash Research — Quantumroot: quantum-secure vaults", "url": "https://bitcoincashresearch.org/t/quantumroot-quantum-secure-vaults-for-bitcoin-cash/1663" },
+        { "title": "The Quantum Insider — Quantumroot vaults go live on CashVM", "url": "https://thequantuminsider.com/2026/05/26/bitcoin-quantumroot-vaults-go-live-on-cashvm-upgrade-unlocks-turing-complete-defi-on-l1-with-cashtokens/" },
+        { "title": "The Quantum Insider — Bitcoin Cash proposal seeks path to quantum-resistant transactions", "url": "https://thequantuminsider.com/2026/11/05/bitcoin-cash-proposal-seeks-path-to-quantum-resistant-transactions/" }
+      ]
+    },
+    {
+      "id": "stellar", "name": "Stellar", "symbol": "XLM", "color": "#7d00ff",
+      "signature": "Ed25519",
+      "levels": { "sigs": "optin", "plan": "committed", "upgrade": "move", "exposure": "always" },
+      "summary": "Since Protocol 30 in November 2026, Stellar smart-contract accounts can verify ML-DSA post-quantum signatures on mainnet. Post-quantum signers for ordinary (classic) accounts are the next stage, targeted for 2027.",
+      "exposure": "A Stellar address (G…) is the account's Ed25519 public key, so every classic account's key is public.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Large holders can move funds to a smart-contract account with an ML-DSA signer now; classic accounts can wait for 2027."
+      ],
+      "timeline": [
+        { "date": "2026-11", "text": "Protocol 30: smart-contract accounts verify ML-DSA signatures on mainnet.", "src": 0 }
+      ],
+      "sources": [
+        { "title": "Stellar Development Foundation — Introducing the Quantum Preparedness Plan", "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan" },
+        { "title": "Cyber Kendra — Is Stellar quantum-safe?", "url": "https://www.cyberkendra.com/quantum-safe/stellar" }
+      ]
+    },
+    {
+      "id": "hedera", "name": "Hedera", "symbol": "HBAR", "color": "#8c8c8c",
+      "signature": "Ed25519 or ECDSA on secp256k1",
+      "levels": { "sigs": "proposal", "plan": "committed", "upgrade": "rotate", "exposure": "always" },
+      "summary": "Hedera already hashes with SHA-384, which is considered quantum-resistant, but its signatures are still elliptic-curve based. Its roadmap targets a post-quantum key type for user accounts (FN-DSA, also called Falcon) in 2027.",
+      "exposure": "Hedera stores each account's public key in the public ledger state, so every key is visible. Account owners can update their key without changing their account ID.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Update your account key to the post-quantum type once it ships."
+      ],
+      "timeline": [],
+      "sources": [
+        { "title": "Hedera — Post-quantum cryptography and blockchain", "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/" }
+      ]
+    },
+    {
+      "id": "sui", "name": "Sui", "symbol": "SUI", "color": "#4da2ff",
+      "signature": "Ed25519, ECDSA on secp256k1 and secp256r1",
+      "levels": { "sigs": "testnet", "plan": "committed", "upgrade": "none", "exposure": "afterSend" },
+      "summary": "Sui is adding ML-DSA-65 as a native account scheme and hash-based SLH-DSA for high-value vaults in Move contracts. Native ML-DSA-65 accounts are heading through testnet, with mainnet targeted for Q1 2027.",
+      "exposure": "A Sui address is a hash of the public key, and the key is revealed with the account's first transaction.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Create a post-quantum account when wallets support ML-DSA-65 and move long-term funds to it."
+      ],
+      "timeline": [
+        { "date": "2026-08-06", "text": "Sui announces post-quantum signature schemes for quantum-safe accounts.", "src": 1 }
+      ],
+      "sources": [
+        { "title": "Sui — Making Sui quantum-ready", "url": "https://www.sui.io/blog/making-sui-quantum-ready" },
+        { "title": "The Block — Sui to add post-quantum signature schemes", "url": "https://theblock.co/news/web3/2026-08-06-sui-post-quantum-signature-scheme-410968" }
+      ]
+    },
+    {
+      "id": "aptos", "name": "Aptos", "symbol": "APT", "color": "#06f7f7",
+      "signature": "Ed25519 (plus other key types)",
+      "levels": { "sigs": "prototype", "plan": "formal", "upgrade": "rotate", "exposure": "afterSend" },
+      "summary": "Aptos accepted AIP-137, which adds hash-based SLH-DSA-SHA2-128s as an opt-in account signature type. As of late October 2026 it was live on devnet only, with no mainnet date.",
+      "exposure": "An account's public key is public after its first transaction. Aptos supports key rotation, so accounts should be able to switch to the new key type without changing address.",
+      "todo": [
+        "Nothing is at risk today.",
+        "Rotate to an SLH-DSA key once it's enabled on mainnet."
+      ],
+      "timeline": [],
+      "sources": [
+        { "title": "Crypto Briefing — Aptos accepts AIP-137 for post-quantum signatures", "url": "https://cryptobriefing.com/aptos-aip-137-post-quantum-signatures/" },
+        { "title": "Cointelegraph — Aptos introduces post-quantum signatures proposal", "url": "https://cointelegraph.com/news/aptos-introduces-post-quantum-signatures-proposal" }
+      ]
+    },
+    {
+      "id": "algorand", "name": "Algorand", "symbol": "ALGO", "color": "#e6e6e6",
+      "signature": "Ed25519 (Falcon-1024 opt-in)",
+      "levels": { "sigs": "optin", "plan": "committed", "upgrade": "inplace", "exposure": "always" },
+      "summary": "Algorand is the furthest along of the large chains. Falcon signatures have secured its State Proofs since 2022, and native Falcon-1024 accounts went live on mainnet with the v5.0.0 upgrade in August 2026. Accounts are still Ed25519 by default.",
+      "exposure": "An Algorand address is the Ed25519 public key, so default accounts are exposed. Rekeying an account to a Falcon key protects it without changing the address.",
+      "todo": [
+        "If your wallet supports it, rekey long-term accounts to a Falcon key.",
+        "Otherwise, nothing is at risk today."
+      ],
+      "timeline": [
+        { "date": "2026-08", "text": "Native Falcon-1024 accounts live on mainnet (Algorand v5.0.0).", "src": 1 }
+      ],
+      "sources": [
+        { "title": "Algorand — Leading on post-quantum technology", "url": "https://algorand.co/technology/post-quantum" },
+        { "title": "Algorand — v5.0.0 is here", "url": "https://algorand.co/blog/algorand-v5.0.0-is-here.-heres-what-it-means-for-you" }
+      ]
+    },
+    {
+      "id": "qrl", "name": "Quantum Resistant Ledger", "symbol": "QRL", "color": "#ffa729",
+      "signature": "XMSS (hash-based); ML-DSA-87 in QRL 2.0",
+      "levels": { "sigs": "native", "plan": "native", "upgrade": "inplace", "exposure": "pq" },
+      "summary": "QRL has used hash-based XMSS signatures since its mainnet launched in 2018, so its accounts are post-quantum by design. QRL 2.0 (Zond), which adds EVM-style smart contracts with ML-DSA-87, is on testnet with no mainnet date yet.",
+      "exposure": "Public keys are on-chain, but they belong to a quantum-safe scheme. XMSS keys are stateful: each key can sign a limited number of times, which QRL wallets track for you.",
+      "todo": [
+        "Use an official QRL wallet so the XMSS signing state is managed correctly.",
+        "A high grade measures cryptography only, not liquidity or market risk."
+      ],
+      "timeline": [],
+      "sources": [
+        { "title": "QRL — QRL 2.0 (Project Zond)", "url": "https://www.theqrl.org/2/" },
+        { "title": "QRL — Celebrating 8 years", "url": "https://www.theqrl.org/blog/celebrating-8-years/" }
+      ]
+    },
+    {
+      "id": "zcash", "name": "Zcash", "symbol": "ZEC", "color": "#f4b728",
+      "signature": "ECDSA on secp256k1 (transparent), RedPallas (shielded)",
+      "levels": { "sigs": "prototype", "plan": "committed", "upgrade": "move", "exposure": "hashed" },
+      "summary": "In May 2026, Zcash developers announced quantum-recoverable wallets and a path to full post-quantum protection, with post-quantum signature opcodes for transparent funds planned for January 2027. Shielded funds need separate protection.",
+      "exposure": "Transparent addresses work like Bitcoin's and hide the key until spent. Shielded addresses never put spending keys on-chain.",
+      "todo": [
+        "Holding funds in the shielded (Orchard) pool keeps keys off-chain.",
+        "Use a wallet with quantum-recovery support for long-term holdings."
+      ],
+      "timeline": [
+        { "date": "2026-05-08", "text": "Zcash announces quantum-recoverable wallets and a 2027 post-quantum target.", "src": 0 }
+      ],
+      "sources": [
+        { "title": "CoinDesk — Zcash to roll out quantum-recoverable wallets", "url": "https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027" },
+        { "title": "Decrypt — Zcash targeting post-quantum crypto milestone by 2027", "url": "https://decrypt.co/367250/zcash-targeting-post-quantum-crypto-milestone-by-2027" }
+      ]
+    }
+  ]
+}

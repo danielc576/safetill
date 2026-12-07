@@ -1,0 +1,36 @@
+{
+  "verified": "2026-12-07",
+  "needed": {
+    "logical": 1200,
+    "date": "2026-03",
+    "text": "logical qubits to break one 256-bit elliptic-curve key (the kind Bitcoin and Ethereum use), in Google Quantum AI's March 2026 estimate. It also needs about 90 million Toffoli gates and, on superconducting hardware, fewer than 500,000 physical qubits.",
+    "source": { "title": "Google Quantum AI — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (arXiv:2603.28846)", "url": "https://arxiv.org/abs/2603.28846" }
+  },
+  "best": {
+    "logical": 96,
+    "who": "Harvard and QuEra",
+    "date": "2026-01",
+    "text": "logical qubits: the largest error-corrected computation reported so far.",
+    "source": { "title": "QuEra — Record 2025, the year of fault tolerance", "url": "https://www.quera.com/press-releases/quera-computing-marks-record-2025-as-the-year-of-fault-tolerance-and-over-230m-of-new-capital-to-accelerate-industrial-deployment" }
+  },
+  "history": {
+    "built": { "logical": 48, "date": "2023-12", "who": "Harvard, MIT and QuEra", "source": { "title": "Nature — Logical quantum processor based on reconfigurable atom arrays (Bluvstein et al., 2023)", "url": "https://www.nature.com/articles/s41586-023-06927-3" } },
+    "needed": { "logical": 2330, "date": "2017-06", "source": { "title": "Roetteler et al. — Quantum resource estimates for computing elliptic curve discrete logarithms (arXiv:1706.06752)", "url": "https://arxiv.org/abs/1706.06752" } }
+  },
+  "survey": {
+    "text": "Experts' averaged chance of a computer able to break today's public-key cryptography within 10 years: 28–49%, the highest in the survey's seven-year history.",
+    "source": { "title": "Global Risk Institute — Quantum Threat Timeline Report 2025", "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" }
+  },
+  "milestones": [
+    { "date": "2026-12-03", "kind": "crypto", "text": "Solana Foundation targets mainnet post-quantum asset security by March 31, 2027; Bitcoin developers name post-quantum signatures their top priority.", "source": { "title": "Solana Foundation", "url": "https://solana.com/news/solana-is-going-post-quantum" } },
+    { "date": "2026-12-02", "kind": "crypto", "text": "Ethereum Foundation targets post-quantum security before the end of 2027.", "source": { "title": "pq.ethereum.org", "url": "https://pq.ethereum.org/" } },
+    { "date": "2026-11", "kind": "crypto", "text": "Stellar Protocol 30: smart-contract accounts verify ML-DSA signatures on mainnet.", "source": { "title": "Stellar Development Foundation", "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan" } },
+    { "date": "2026-09-08", "kind": "estimate", "text": "IonQ estimates a trapped-ion machine with about 19,400 physical (1,457 logical) qubits could break a secp256k1 key in roughly 26 days.", "source": { "title": "The Quantum Insider", "url": "https://thequantuminsider.com/2026/09/08/ionq-estimates-20000-qubit-machine-could-break-bitcoin-secp256k1-26-days/" } },
+    { "date": "2026-08", "kind": "crypto", "text": "Algorand ships native Falcon-1024 post-quantum accounts on mainnet.", "source": { "title": "Algorand", "url": "https://algorand.co/technology/post-quantum" } },
+    { "date": "2026-04-20", "kind": "crypto", "text": "Ripple publishes a plan for a quantum-ready XRP Ledger by 2028.", "source": { "title": "Ripple", "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/" } },
+    { "date": "2026-03-30", "kind": "estimate", "text": "Google Quantum AI: about 1,200 logical qubits (under 500,000 physical) could break a 256-bit elliptic-curve key.", "source": { "title": "arXiv:2603.28846", "url": "https://arxiv.org/abs/2603.28846" } },
+    { "date": "2026-02-11", "kind": "crypto", "text": "BIP-360 merged as a draft: Bitcoin's first step toward quantum-resistant outputs.", "source": { "title": "TechFlow", "url": "https://www.techflowpost.com/en-US/article/35841/bitcoin-post-quantum-progress-proposals-consensus" } },
+    { "date": "2026-01", "kind": "hardware", "text": "Harvard and QuEra report computations with up to 96 logical qubits.", "source": { "title": "QuEra", "url": "https://www.quera.com/press-releases/quera-computing-marks-record-2025-as-the-year-of-fault-tolerance-and-over-230m-of-new-capital-to-accelerate-industrial-deployment" } },
+    { "date": "2022-01", "kind": "estimate", "text": "Webber et al. estimate 13 million physical qubits to break a Bitcoin key within a day. Estimates have fallen about 25-fold since.", "source": { "title": "arXiv:2108.12371", "url": "https://arxiv.org/abs/2108.12371" } }
+  ]
+}
