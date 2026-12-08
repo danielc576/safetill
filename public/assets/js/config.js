@@ -11,9 +11,9 @@
  */
 window.SITE_CONFIG = {
   siteName: 'SafeTill',
-  siteUrl: '', // 'https://safetill.xyz' once the domain is live — used in share captions
+  siteUrl: 'https://safetill.xyz', // used in share captions
 
-  analytics: { gtmId: '', ga4Id: '' },
+  analytics: { gtmId: 'GTM-KZ4CGH4R', ga4Id: '' }, // GA4 tags live inside the GTM container
 
   ads: {
     enabled: true,
