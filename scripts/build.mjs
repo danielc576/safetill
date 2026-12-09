@@ -16,7 +16,6 @@ const PUB = path.join(ROOT, 'public');
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/?$/, '/');
 const HTTPS_SITE = /^https:\/\//.test(SITE_URL);
 const BRAND = 'SafeTill';
-const CONTACT = 'hello@safetill.xyz';
 const OG_SRC = process.argv.includes('--og'); // also write public/_og/cards.json (HTML for every preview image)
 
 // ---------- helpers ----------
@@ -456,7 +455,7 @@ for (const c of coins) {
   <details>
     <summary>Sources</summary>
     <ul class="sources">${c.sources.map((s) => `<li>${ext(s.url, s.title)}</li>`).join('')}<li>${ext(certik.url, certik.title)} (cross-check)</li></ul>
-    <p class="muted small">Checked ${fmtDate(coinsData.verified)}. Spotted something out of date? <a href="mailto:${CONTACT}?subject=${encodeURIComponent(c.name + ' rating')}">Email us the source</a>.</p>
+    <p class="muted small">Checked ${fmtDate(coinsData.verified)}.</p>
   </details>
 </section>
 ${ad('inFeed')}
@@ -585,8 +584,6 @@ emit('privacy.html', page({
   <p>Some links, for example to hardware wallets, may be affiliate links. If you buy something, we may earn a commission at no extra cost to you. The seller’s privacy policy applies once you leave ${BRAND}.</p>
   <h2>Children</h2>
   <p>${BRAND} is a general-audience site and does not knowingly collect personal information from children.</p>
-  <h2>Contact</h2>
-  <p>Questions about privacy: <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
 </section>`
 }));
 
@@ -602,7 +599,7 @@ emit('terms.html', page({
   <h2>Wallet scanner</h2>
   <p>The scanner reads public blockchain data from third-party services and can’t detect every risk. A result with no risk signals doesn’t mean a wallet is safe. The fix guide is general information: you make every transaction yourself, in your own wallet, and you are responsible for your own keys and transactions. Check every address before you send.</p>
   <h2>Trademarks</h2>
-  <p>${BRAND} is independent and is not affiliated with, endorsed or sponsored by any blockchain project, foundation, company or data provider named on the site. Names and symbols of cryptocurrencies are used only to identify them. Rights holders can contact us at <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
+  <p>${BRAND} is independent and is not affiliated with, endorsed or sponsored by any blockchain project, foundation, company or data provider named on the site. Names and symbols of cryptocurrencies are used only to identify them.</p>
   <h2>Third-party links</h2>
   <p>We link to websites we don’t control. Some links are affiliate links. We are not responsible for their content or practices.</p>
   <h2>Use of the site</h2>

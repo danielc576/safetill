@@ -75,7 +75,6 @@ Edit `data/clock.json` → `best.logical` (record logical qubits) or `needed.log
    3. Verify the domain at account level (TXT record).
    4. Set the custom domain to the apex and tick **Enforce HTTPS**.
 4. Repo variable **`SITE_URL` = `https://safetill.xyz/`**, then re-run the workflow (canonical tags and sitemap appear only then). Set `siteUrl` in `config.js` too.
-5. Email forwarding for `hello@safetill.xyz` (used in Privacy and Terms).
-6. GA4 or GTM ID → `config.js`. AdSense once there's traffic: `ca-pub` in `config.js`, the meta tag (in `build.mjs`) and `ads.txt`. Publish Google's certified CMP for the EEA, UK and CH.
-7. Hardware-wallet affiliate (Ledger / Trezor / BitBox programs) → `config.js → affiliates.hardwareWallet.url`.
-8. Search Console: add the property and submit `sitemap.xml`.
+5. GA4 or GTM ID → `config.js`. AdSense once there's traffic: `ca-pub` in `config.js`, the meta tag (in `build.mjs`) and `ads.txt`. Publish Google's certified CMP for the EEA, UK and CH.
+6. Hardware-wallet affiliate (Ledger / Trezor / BitBox programs) → `config.js → affiliates.hardwareWallet.url`.
+7. Search Console: add the property and submit `sitemap.xml`.
