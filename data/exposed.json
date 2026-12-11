@@ -1,0 +1,33 @@
+{
+  "verified": "2026-12-11",
+  "now": {
+    "share": 33,
+    "date": "2026-12-11",
+    "text": "of all bitcoin sits on addresses whose public key is visible, down from about 36% on Dec 2 (Glassnode).",
+    "source": { "title": "Crypto Briefing — Quantum-exposed Bitcoin drops by 593,000 BTC in ten days, Glassnode says", "url": "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/" }
+  },
+  "total": {
+    "btc": 7120000,
+    "share": 35.4,
+    "date": "2026-11-10",
+    "text": "BTC had a visible key before the exchanges moved (Binance Research, Glassnode data).",
+    "source": { "title": "Binance Research — Crypto’s Quantum Risk: Myths & Truths (Dec 9, 2026)", "url": "https://www.binance.com/en/research/projects/cryptos-quantum-risk-myths-and-truths" }
+  },
+  "moved": {
+    "btc": 593000,
+    "from": "2026-12-02",
+    "date": "2026-12-11",
+    "text": "BTC moved off visible keys in ten days, mostly by exchanges (Glassnode).",
+    "source": { "title": "Crypto Briefing — Quantum-exposed Bitcoin drops by 593,000 BTC in ten days, Glassnode says", "url": "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/" }
+  },
+  "causes": [
+    { "share": 25.8, "label": "Reused addresses", "text": "The key shows after the first spend; any coins left or sent there again sit behind it.", "date": "2026-11-10", "source": { "title": "Binance Research — Crypto’s Quantum Risk: Myths & Truths", "url": "https://www.binance.com/en/research/projects/cryptos-quantum-risk-myths-and-truths" } },
+    { "share": 9.6, "label": "Address types that show the key", "text": "Some output types put the key on-chain from the start, such as early pay-to-public-key outputs and Taproot (bc1p).", "date": "2026-11-10", "source": { "title": "Binance Research — Crypto’s Quantum Risk: Myths & Truths", "url": "https://www.binance.com/en/research/projects/cryptos-quantum-risk-myths-and-truths" } }
+  ],
+  "events": [
+    { "date": "2026-12-10", "kind": "crypto", "text": "Upbit moves nearly all of its bitcoin, an estimated 100,000–200,940 BTC, from old addresses to new SegWit addresses.", "source": { "title": "Crypto Briefing", "url": "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/" } },
+    { "date": "2026-12-09", "kind": "estimate", "text": "Binance Research counts 7.12 million BTC (35.4% of supply) on visible keys as of Nov 10, mostly from address reuse, and finds no evidence that Bitcoin’s cryptography has been broken.", "source": { "title": "Bitcoin.com News", "url": "https://news.bitcoin.com/security/binance-flags-7-12m-bitcoin-exposed-keys-quantum-fears-mount/" } },
+    { "date": "2026-12-08", "kind": "estimate", "text": "Google Quantum AI and KTH estimate that 13 networked quantum computers, each with 1,457 error-corrected qubits, could recover a Bitcoin key in about 21 seconds. No such machines exist.", "source": { "title": "arXiv:2612.13694", "url": "https://arxiv.org/abs/2612.13694" } },
+    { "date": "2026-12-06", "kind": "crypto", "text": "Binance moves 340,526 BTC (about $15 billion) into eight fresh SegWit addresses. Customer funds are unaffected.", "source": { "title": "CNBC", "url": "https://www.cnbc.com/2026/12/08/binance-bitcoin-quantum-fears.html" } }
+  ]
+}

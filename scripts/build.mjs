@@ -27,6 +27,8 @@ function fmtDate(d) {
   const [y, m, day] = d.split('-').map(Number);
   return day ? `${MONTHS[m - 1]} ${day}, ${y}` : `${MONTHS[m - 1]} ${y}`;
 }
+// "Dec 2–11, 2026" when both days share a month, else two full dates.
+const fmtRange = (a, b) => (a.length === 10 && a.slice(0, 7) === b.slice(0, 7) ? `${MONTHS[+a.slice(5, 7) - 1]} ${+a.slice(8)}–${+b.slice(8)}, ${a.slice(0, 4)}` : `${fmtDate(a)}–${fmtDate(b)}`);
 function checkUrl(u, where) {
   let url;
   try { url = new URL(u); } catch { fail(`bad URL in ${where}: ${u}`); }
@@ -62,6 +64,15 @@ for (const k of ['needed', 'best', 'survey']) clock[k].source.url = checkUrl(clo
 for (const k of ['built', 'needed']) clock.history[k].source.url = checkUrl(clock.history[k].source.url, 'clock.history.' + k);
 if (BASE.qubits !== clock.best.logical || NEEDED !== clock.needed.logical) fail('public/assets/js/future.js BASE/NEEDED must match data/clock.json best/needed');
 const certik = { ...coinsData.crossCheck, url: checkUrl(coinsData.crossCheck.url, 'crossCheck') };
+// Exposed-bitcoin page: every number carries a date and a source.
+const exposed = JSON.parse(await readFile(path.join(ROOT, 'data/exposed.json'), 'utf8'));
+if (!DATE_RE.test(exposed.verified)) fail('exposed.verified');
+for (const [k, f] of [['now', exposed.now], ['total', exposed.total], ['moved', exposed.moved], ...exposed.causes.map((c, i) => ['causes.' + i, c]), ...exposed.events.map((e, i) => ['events.' + i, e])]) {
+  if (!DATE_RE.test(f.date)) fail(`exposed.${k}.date`);
+  if (!f.text || !f.source?.title) fail(`exposed.${k} needs text and a source`);
+  f.source.url = checkUrl(f.source.url, 'exposed.' + k);
+}
+if (!(exposed.now.share > 0 && exposed.now.share < 100) || exposed.causes.some((c) => !(c.share > 0 && c.share < 100))) fail('exposed shares must be 0–100');
 
 // ---------- layout ----------
 const CSP = [
@@ -263,6 +274,7 @@ emit('index.html', page({
 </section>
 
 <section class="tiles" aria-label="More tools">
+  <a class="tile" href="exposed.html"><span class="tile-icon" aria-hidden="true">🔑</span><b>Exposed bitcoin</b><span>About ${exposed.now.share}% of all BTC sits on a visible key. Is yours?</span></a>
   <a class="tile tile-tm" href="future.html"><span class="tile-icon" aria-hidden="true">⏳</span><b>Quantum time machine</b><span>Watch quantum computers grow, year by year. Spin the future.</span></a>
   <a class="tile" href="portfolio.html"><span class="tile-icon" aria-hidden="true">🧺</span><b>My coins</b><span>Tap the coins you own. See how ready they are.</span></a>
   <a class="tile" href="coins.html"><span class="tile-icon" aria-hidden="true">📊</span><b>Coin ratings</b><span>How quantum-ready ${coins.length} coins are, in %.</span></a>
@@ -406,6 +418,53 @@ emit('coins.html', page({
 ${ad('footer')}`
 }));
 
+// EXPOSED BITCOIN: one job. How much BTC sits on visible keys right now, and is yours one of them?
+const num = (n) => n.toLocaleString('en-US');
+const exFaq = [
+  ['Should I move my bitcoin to a new address?', 'Only if its key is visible: you have spent from the address before, it is a Taproot (bc1p) address, or it is a very old pay-to-public-key output. Then sending the coins to a fresh, never-used bc1q address hides the key again, for one transaction fee. Send a small test amount first. There is no rush: no quantum computer can do this today.'],
+  ['Why did Binance and Upbit move their bitcoin?', 'Exchanges kept large amounts on the same cold-wallet addresses for years, so those keys were visible. Moving the coins to fresh addresses hides the keys again. Binance said customer funds were unaffected.'],
+  ['Could a quantum computer crack Bitcoin in 21 seconds?', `Not today. A Google Quantum AI and KTH study (Dec 8, 2026) estimates that 13 linked quantum computers, each with 1,457 error-corrected qubits, could find a key in about 21 seconds. The record today is ${clock.best.logical} such qubits on one machine, and nobody has linked machines like this. It estimates future hardware; it is not an attack.`],
+  ['Does this mean a third of bitcoin could be stolen?', 'Not today. These coins would be the first targets if a large enough quantum computer is ever built, which is why holders are moving them. Bitcoin developers plan to draft quantum-safe signatures by the end of January 2027.']
+];
+const exSources = [...new Map([exposed.now, exposed.total, ...exposed.events].map((f) => [f.source.url, f.source])).values()];
+emit('exposed.html', page({
+  file: 'exposed.html',
+  title: `How much Bitcoin is quantum-exposed? About ${exposed.now.share}% (${MONTHS[+exposed.now.date.slice(5, 7) - 1]} ${exposed.now.date.slice(0, 4)}) | ${BRAND}`,
+  desc: `About ${exposed.now.share}% of all bitcoin sits on addresses whose public key is visible. The latest numbers, why Binance and Upbit moved their coins, and a free, read-only check of your own address.`,
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: exFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  body: `<section class="page-head">
+  <p class="eyebrow">Bitcoin · updated ${fmtDate(exposed.verified)}</p>
+  <h1>How much Bitcoin is quantum-exposed?</h1>
+  <p class="lede">About <b>1 in ${Math.round(100 / exposed.now.share)}</b> bitcoins sits on an address whose public key is visible. Nothing is at risk today: no quantum computer can use it yet.</p>
+</section>
+<div class="stat-row stat-row-3">
+  <p class="stat"><b>~${exposed.now.share}%</b><span>${esc(exposed.now.text)} ${fmtDate(exposed.now.date)}. ${ext(exposed.now.source.url, 'Source', 'src-link')}</span></p>
+  <p class="stat"><b>${(exposed.total.btc / 1e6).toFixed(2)}M</b><span>${esc(exposed.total.text)} ${fmtDate(exposed.total.date)}. ${ext(exposed.total.source.url, 'Source', 'src-link')}</span></p>
+  <p class="stat"><b>${num(exposed.moved.btc)}</b><span>${esc(exposed.moved.text)} ${fmtRange(exposed.moved.from, exposed.moved.date)}. ${ext(exposed.moved.source.url, 'Source', 'src-link')}</span></p>
+</div>
+<div class="takeaway"><p><b>Is your address one of them?</b> Paste it and see in 10 seconds. Read-only, no wallet connection.</p><a class="btn btn-primary" href="./#scan">Check my wallet</a></div>
+<section class="panel">
+  <h2>Why are keys visible?</h2>
+  <ul class="parts">${exposed.causes.map((c) => `<li><div class="part-top"><span>${esc(c.label)}</span><b>${c.share}%</b></div><div class="meter"><span style="--p:${c.share}%"></span></div><span class="part-level">${esc(c.text)} Share of all bitcoin, ${fmtDate(c.date)}. ${ext(c.source.url, 'Source', 'src-link')}</span></li>`).join('')}</ul>
+</section>
+<section class="panel">
+  <h2>What happened this month</h2>
+  ${milestonesHtml(exposed.events.slice().sort((a, b) => b.date.localeCompare(a.date)))}
+</section>
+${ad('inFeed')}
+<section class="panel faq">
+  <h2>Questions</h2>
+  ${exFaq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</section>
+<p class="center small"><a href="coin/bitcoin.html">Is Bitcoin quantum-safe?</a> · <a href="future.html">When could quantum computers get there?</a></p>
+<details class="panel">
+  <summary>Sources</summary>
+  <ul class="sources">${exSources.map((s) => `<li>${ext(s.url, s.title)}</li>`).join('')}</ul>
+  <p class="muted small">Trackers count differently, so totals differ by a few hundred thousand BTC. Checked ${fmtDate(exposed.verified)}.</p>
+</details>
+${ad('footer')}`
+}));
+
 // COIN PAGES
 const SCANNABLE = new Set(NETWORKS.map((n) => n.symbol));
 for (const c of coins) {
@@ -449,7 +508,7 @@ for (const c of coins) {
   </details>
   <details>
     <summary>Are ${esc(c.symbol)} keys exposed?</summary>
-    <p>${esc(c.exposure)}</p>
+    <p>${esc(c.exposure)}${c.id === 'bitcoin' ? ` <a href="${root}exposed.html">Latest numbers: how much bitcoin is exposed</a>.` : ''}</p>
   </details>
   ${tl.length ? `<details><summary>Timeline</summary><ol class="timeline">${tl.map((t) => `<li class="tl-crypto"><time datetime="${t.date}">${fmtDate(t.date)}</time><p>${esc(t.text)} ${ext(c.sources[t.src].url, 'Source', 'src-link')}</p></li>`).join('')}</ol></details>` : ''}
   <details>
@@ -696,6 +755,7 @@ ${coins.map((c) => `- [${c.name} (${c.symbol}): ${c.score}% quantum-ready${c.gra
 - [Wallet safety check](${abs('')}): paste a public address on ${NETWORKS.length} networks for a safety score out of 100, the year quantum computers could reach it, and the free fixes. Read-only, no wallet connection.
 - [Quantum time machine](${abs('future.html')}): what happens to wallets and other encryption as quantum computers grow.
 - [My coins](${abs('portfolio.html')}): how quantum-ready a portfolio is, in %.
+- [Exposed bitcoin](${abs('exposed.html')}): how much BTC sits on addresses with a visible public key (about ${exposed.now.share}% on ${exposed.now.date}), with dated sources.
 
 ## Data and method
 - [ratings.json](${abs('ratings.json')}): every rating with its criteria and sources, machine-readable.

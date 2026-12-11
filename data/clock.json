@@ -22,6 +22,7 @@
     "source": { "title": "Global Risk Institute — Quantum Threat Timeline Report 2025", "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" }
   },
   "milestones": [
+    { "date": "2026-12-08", "kind": "estimate", "text": "Google Quantum AI and KTH estimate that 13 networked quantum computers, each with 1,457 logical qubits, could recover a Bitcoin key in about 21 seconds. No such machines exist, and the paper gives no date.", "source": { "title": "arXiv:2612.13694", "url": "https://arxiv.org/abs/2612.13694" } },
     { "date": "2026-12-03", "kind": "crypto", "text": "Solana Foundation targets mainnet post-quantum asset security by March 31, 2027; Bitcoin developers name post-quantum signatures their top priority.", "source": { "title": "Solana Foundation", "url": "https://solana.com/news/solana-is-going-post-quantum" } },
     { "date": "2026-12-02", "kind": "crypto", "text": "Ethereum Foundation targets post-quantum security before the end of 2027.", "source": { "title": "pq.ethereum.org", "url": "https://pq.ethereum.org/" } },
     { "date": "2026-11", "kind": "crypto", "text": "Stellar Protocol 30: smart-contract accounts verify ML-DSA signatures on mainnet.", "source": { "title": "Stellar Development Foundation", "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan" } },
